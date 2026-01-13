@@ -67,6 +67,11 @@ function App() {
     book.title.toLowerCase().includes(search.toLowerCase())
   );
 
+  useEffect(() => {
+    console.log("Start mounting");
+    document.title = count;
+  }, [count]);
+
   return (
     <>
       <div className="container">
