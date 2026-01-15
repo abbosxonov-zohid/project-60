@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import Card from "./Card";
 import { books } from "./data/book";
 import "./App.css";
+import App2 from "./App2";
+import App3 from "./App3";
+import Life from "./LifeCycle";
 
 function Box() {
   useEffect(() => {
@@ -28,6 +31,9 @@ function App() {
   const [show, setShow] = useState(false);
   const [cart, setCart] = useState([]);
   const [search, setSearch] = useState("");
+  const [capital, setCapital] = useState("Tashkent");
+  const [name, setName] = useState("");
+  const [inputName, setInputName] = useState("")
 
   const incNum = () => {
     setCount(count + 1);
@@ -68,13 +74,42 @@ function App() {
   );
 
   useEffect(() => {
-    console.log("Start mounting");
-    document.title = count;
-  }, [count]);
+    console.log("render");
+
+    return () => console.log("unmounting");
+  }, [capital]);
+
+  function showName() {
+    setName(inputName)
+  }
 
   return (
     <>
       <div className="container">
+        <div>
+          <App2/>
+          <App3/>
+          <Life/>
+        </div>
+        <div
+          style={{
+            width: "300px",
+            height: "300px",
+            borderRadius: "20px",
+            border: "5px solid cyan", 
+            margin: "0 auto",
+            marginBlock: "20px",
+            padding: "20px"
+          }}
+        >
+          <h1>Ismingni yoz:</h1>
+
+          <input type="text" value={inputName} onChange={(e) => setInputName(e.target.value)} />
+
+          <br /><br />
+          <button onClick={showName}>Ko'rsat</button>
+          <h2>Salom: {name}</h2>
+        </div>
         <div style={{ padding: "20px" }}>
           <h1>📚 Kitob Do'koni</h1>
 
@@ -149,6 +184,28 @@ function App() {
           <Card title="React darslari" level="Middle" />
           <Card title="Redux darslari" level="Junior +" />
         </div>
+        <button
+          onClick={() => {
+            setCapital("Tashkent");
+          }}
+        >
+          Uzbekistan
+        </button>
+        <button
+          onClick={() => {
+            setCapital("Pekin");
+          }}
+        >
+          China
+        </button>
+        <button
+          onClick={() => {
+            setCapital("Astana");
+          }}
+        >
+          Kazakistan
+        </button>
+        <h3>{capital}</h3>
       </div>
     </>
   );
