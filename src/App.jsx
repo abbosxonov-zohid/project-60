@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useReducer, useState } from "react";
 
 function reducer(state, action) {
   if (action.type === "INC") {
@@ -14,9 +14,46 @@ function reducer(state, action) {
 
 function App() {
   const [count, dispatch] = useReducer(reducer, 0);
+  const [text, setText] = useState("");
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+
+  function showResult(e) {
+    e.preventDefault();
+    if (text.trim() === "") {
+      setError("Matn kiriting!");
+
+      setTimeout(() => {
+        setError("");
+      }, 2000);
+
+      return;
+    }
+
+    setResult(text);
+    setText("");
+    setError("");
+  }
 
   return (
-    <div>
+    <div className="container p-3 text-center">
+      <div className="box">
+        <form onSubmit={showResult}>
+          <input
+            type="text"
+            value={text}
+            maxLength={20}
+            onChange={(e) => setText(e.target.value)}
+          />
+          <br />
+          <br />
+          <button onClick={showResult}>Natija</button>
+          <br />
+          <h2>{result}</h2>
+          {error && <p style={{ color: "red" }}>{error}</p>}
+        </form>
+      </div>
+
       <h1>{count}</h1>
 
       <button onClick={() => dispatch({ type: "INC" })}>+</button>
@@ -25,4 +62,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
