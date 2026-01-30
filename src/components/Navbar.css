@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+nav {
+  position: fixed;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  padding: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: linear-gradient(90deg, black, gray, black, gray, black);
+}
+
+.card {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  margin-block: 40px;
+  height: auto;
+  padding: 20px;
+  background-color: dimgrey;
+}
+
+.card img {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.text {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+ul li {
+  margin-block: 10px;
+}
